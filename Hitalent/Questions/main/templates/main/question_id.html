@@ -1,0 +1,31 @@
+ {% extends 'main/layout.html' %}
+
+{% block title %}Вопрос{% endblock %}
+
+{% block content %}
+    <div class="features">
+        <h1>{{ question.text }}</h1>
+        <p>{{ question.created_at }}</p>
+        <br>
+        <h1>{{ Ответы }}</h1>
+        <form method="post">
+            {% csrf_token %}
+            <button class="btn btn-success" type="submit">Удалить вопрос</button>
+        </form>
+        <br>
+        <h3>Список ответов</h3>
+        {% if answers %}
+            {% for el in answers%}
+                <h3>{{ el.text }}</h3>
+                <p>{{ el.user_id }}, {{ el.created_at }}</p>
+                <br>
+                <a href="{% url 'answer_id' el.id %}" class="btn btn-warning" type="submit">К ответу</a>
+            {% endfor %}
+        {% else %}
+            <p>нет ответов</p>
+        {% endif %}
+        <br> <br>
+        <a href="{% url 'new_answer' question.id %}" class="btn btn-warning" type="submit">Добавить ответ</a>
+        <br> <br>
+    </div>
+{% endblock %}

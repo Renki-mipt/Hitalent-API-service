@@ -1,0 +1,15 @@
+ {% extends 'main/layout.html' %}
+
+{% block title %}Вопрос{% endblock %}
+
+{% block content %}
+    <div class="features">
+        <h1>{{ answer.text }}</h1>
+        <p>{{ answer.user_id }}, {{ answer.created_at }}</p>
+        <br>
+        <form method="post">
+            {% csrf_token %}
+            <button class="btn btn-success" type="submit">Удалить ответ</button>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,22 @@
+body {
+    background: white
+}
+
+main .features {
+    float: center;
+    color: black;
+    margin-top: 10px;
+    text-align: center;
+    width: 75%;
+}
+
+main.features h1 {front-size: 50px;}
+main.features p {max-width: 400px; margin: 20px auto}
+
+.alert-warning {
+    float: left
+    clear: both
+    width: 400px
+    margin 20ps 34%
+    text-align: center
+}

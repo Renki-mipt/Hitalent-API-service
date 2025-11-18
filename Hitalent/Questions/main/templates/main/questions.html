@@ -1,0 +1,27 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Страница с вопросами!{% endblock %}
+
+{% block content %}
+    <div class="features">
+        <h1>{{ title }}</h1>
+        <p>Страница с вопросами</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.text }}<br>
+            <span>{{ error }}</span>
+            <button class="btn btn-success" type="submit">Добавить вопрос</button>
+        </form>
+        <br>
+        <h3>Список всех вопросов</h3>
+        {% if questions %}
+            {% for el in questions %}
+                <h3>{{ el.text }}</h3>
+                <p>{{ el.created_at }}</p>
+                <a href="{% url 'question_id' el.id %}" class="btn btn-warning" type="submit">К вопросу</a>
+            {% endfor %}
+        {% else %}
+            <p>нет записей</p>
+        {% endif %}
+    </div>
+{% endblock %}

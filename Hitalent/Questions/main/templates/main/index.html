@@ -1,0 +1,14 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+    <div class="features">
+        <h1>{{ title }}</h1>
+
+        {% for el in values %}
+            <p>{{ el }}</p>
+        {% endfor %}
+        <h1>{{ final }}</h1>
+    </div>
+{% endblock %}
